@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Top Car Kids – Folgas e tarefas</title>
+<meta name="claude:search" content="Organizador mensal de folgas e escala de tarefas em equipe. Calendário com folgas por pessoa, dias fechados e quadro de limpeza dos carrinhos com as datas de cada um. Visual em tons de lilás, parecido com um quadro de avisos impresso.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7c5cc4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Top Car Kids">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#faf8fd;--surface:#fff;--ink:#3b3354;--muted:#8a82a3;--line:#ebe5f5;--tint:#f4effb;--we:#fbf9fe;--accent:#7c5cc4;--soft:#ede6fa;--pink:#d94f84;--pink-soft:#fdeaf2;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-weight:500;line-height:1.4}
+.wrap{max-width:1160px;margin:0 auto;padding:24px 16px 48px;display:grid;gap:20px;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);align-items:start}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}}
+main,aside{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 2px 14px rgba(90,60,150,.05)}
+h1{font-size:26px;font-weight:700;margin:0;letter-spacing:-.01em}
+.bar{display:flex;align-items:center;gap:8px;margin:14px 0 18px}
+.month{font-size:18px;font-weight:700;color:var(--accent);min-width:150px;text-align:center}
+button{font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 13px;cursor:pointer;transition:background .15s}
+button:hover{background:var(--tint)}
+button.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+button.pri:hover{background:#6a4bb0}
+button:focus-visible,input:focus-visible,select:focus-visible,.day:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow{text-align:center;padding:4px 0 6px;font-size:13px;font-weight:600;color:var(--muted)}
+.day{all:unset;box-sizing:border-box;min-height:92px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:7px 6px;cursor:pointer;display:flex;flex-direction:column;gap:3px;font-size:12px;overflow:hidden;transition:border-color .15s,background .15s}
+.day.we{background:var(--we)}
+.day.empty{background:transparent;border-color:transparent;cursor:default}
+.day:not(.empty):hover{border-color:var(--accent);background:var(--tint)}
+.n{align-self:flex-start;width:22px;height:22px;display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--muted);border-radius:50%}
+.day.today .n{background:var(--accent);color:#fff}
+.nm{display:flex;align-items:center;gap:5px;background:var(--tint);border-radius:999px;padding:2px 7px;line-height:1.2;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:7px;height:7px;border-radius:50%;flex:none}
+.closed{background:var(--pink-soft);color:var(--pink);border-radius:999px;padding:2px 7px;font-weight:700;font-size:11px;text-align:center}
+.tk{margin-top:auto;font-size:11px;color:var(--muted)}
+.side h2,aside h2{font-size:15px;font-weight:700;margin:0}
+.title{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+.title input{background:transparent;border:0;font:inherit;font-weight:700;font-size:18px;color:var(--ink);width:100%;border-radius:6px}
+.cols{display:grid;gap:10px}
+.col{background:var(--tint);border-radius:14px;padding:12px}
+.col h3{margin:0 0 8px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:7px}
+.dates{display:flex;flex-wrap:wrap;gap:6px}
+.dates span{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:2px 9px;font-size:13px;font-weight:600}
+.none{color:var(--muted);font-size:13px;margin:0}
+.people{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{display:flex;align-items:center;gap:7px;background:var(--tint);border-radius:999px;padding:3px 4px 3px 12px;font-weight:600;font-size:14px}
+.chip button{padding:0 8px;border-radius:50%;border:0;background:transparent;font-size:18px;color:var(--muted)}
+.add{display:flex;gap:8px}
+input[type=text]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:0;flex:1}
+select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;width:100%}
+dialog{border:0;border-radius:20px;background:var(--surface);color:var(--ink);padding:24px;width:min(92vw,380px);box-shadow:0 16px 48px rgba(60,30,100,.2)}
+dialog::backdrop{background:rgba(40,25,70,.3)}
+dialog h2{font-size:20px;font-weight:700;margin:0 0 14px}
+.opt{display:flex;align-items:center;gap:10px;padding:6px 0}
+.opt input{width:18px;height:18px;accent-color:var(--accent)}
+.lbl{margin:14px 0 6px;font-size:13px;font-weight:600;color:var(--muted)}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+.hint{font-size:13px;color:var(--muted);margin:14px 0 0}
+@media (max-width:560px){main,aside{padding:16px}.day{min-height:68px;padding:4px 3px;font-size:10px}.nm{padding:1px 4px}.nm .dot{display:none}.dow{font-size:11px}}
+[hidden]{display:none!important}
+.ai{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.ai h2{font-size:15px;font-weight:700;margin:0}
+.today{background:var(--tint);border-radius:12px;padding:10px 14px;font-weight:600;margin:10px 0 0}
+.qs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.qs button{font-size:13px}
+#aiout{white-space:pre-wrap;margin:12px 0 0}
+.remind{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--pink-soft);border:1px solid #f6cfe0;border-radius:14px;padding:12px 16px;margin-bottom:16px}
+.remind p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.ra{display:flex;gap:8px}
+.brand{display:inline-block;background:var(--soft);color:var(--accent);font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px;margin-bottom:8px}
+.tabs{display:inline-flex;background:var(--tint);border-radius:12px;padding:4px;gap:4px;margin-top:12px}
+.tabs button{border:0;background:transparent;border-radius:9px;padding:6px 18px}
+.tabs button.on{background:var(--surface);color:var(--accent);box-shadow:0 1px 4px rgba(90,60,150,.12)}
+.ebar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--soft);border-radius:14px;padding:10px 14px;margin-top:14px;font-size:13px}
+.edit-only{display:none!important}
+body.editing .edit-only{display:block!important}
+.day.ro{cursor:default}
+.day.ro:not(.empty):hover{border-color:var(--line);background:var(--surface)}
+.day.we.ro:not(.empty):hover{background:var(--we)}
+.err{color:var(--pink);font-size:13px;min-height:18px;margin:8px 0 0}
+input[type=password]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;width:100%}
+dialog input[type=text]{width:100%}
+textarea{width:100%;height:150px;font:12px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;padding:8px;color:var(--ink);background:var(--surface)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main>
+    <div class="remind" id="remind" hidden></div>
+    <div class="brand">Top Car Kids</div>
+    <h1>Folgas no mês</h1>
+    <div class="tabs" role="tablist"><button id="tabV" class="on" role="tab">Escala</button><button id="tabE" role="tab">Editar</button></div>
+    <div class="edit-only"><div class="ebar"><span>Modo edição. As mudanças ficam só neste aparelho até você publicar.</span><div class="ra"><button class="pri" id="pub">Publicar alterações</button><button id="out">Sair</button></div></div></div>
+    <div class="bar">
+      <button id="prev" aria-label="Mês anterior">‹</button>
+      <div class="month" id="month" aria-live="polite"></div>
+      <button id="next" aria-label="Próximo mês">›</button>
+    </div>
+    <div class="grid" id="dows"></div>
+    <div class="grid" id="cal" style="margin-top:6px"></div>
+    <p class="hint" id="hint">Toque em um dia para marcar folgas, dia fechado ou quem faz a tarefa.</p>
+    <section class="ai">
+      <h2>Assistente</h2>
+      <p class="today" id="today"></p>
+      <div id="tools" hidden>
+        <div class="qs">
+          <button data-q="Faça um resumo do mês exibido: quantas folgas cada pessoa tem, quem faz a tarefa quantas vezes e se algo parece desigual.">Resumo do mês</button>
+          <button data-q="Quem tem mais e quem tem menos folgas no mês exibido? Compare também com o mês anterior, se houver dados.">Quem folgou mais</button>
+          <button data-q="Quais são as próximas datas da tarefa de cada pessoa a partir de hoje?">Próximas tarefas</button>
+          <button id="sug">Sugerir folgas do mês</button>
+        </div>
+        <div class="add"><input type="text" id="aq" placeholder="Pergunte algo sobre as folgas" aria-label="Pergunta ao assistente"><button class="pri" id="ask">Perguntar</button></div>
+      </div>
+      <div id="aiout" aria-live="polite"></div>
+      <div class="acts" style="justify-content:flex-start"><button class="pri" id="apply" hidden>Aplicar no calendário</button></div>
+    </section>
+
+  </main>
+  <aside class="side">
+    <div class="title"><span aria-hidden="true">📌</span><input id="task" aria-label="Nome da tarefa" value="Limpeza dos carrinhos"></div>
+    <div class="cols" id="cols"></div>
+    <section class="people edit-only">
+      <h2>Pessoas</h2>
+      <div class="chips" id="chips"></div>
+      <div class="add"><input type="text" id="newp" placeholder="Nome da pessoa" aria-label="Nome da nova pessoa"><button class="pri" id="addp">Adicionar</button></div>
+    </section>
+  </aside>
+</div>
+
+<dialog id="dlg">
+  <h2 id="dt"></h2>
+  <div class="lbl">Quem está de folga</div>
+  <div id="dp"></div>
+  <label class="opt"><input type="checkbox" id="dc"> Dia fechado</label>
+  <div class="lbl">Quem faz a tarefa neste dia</div>
+  <select id="dk"></select>
+  <div class="acts">
+    <button id="dclear">Limpar dia</button>
+    <button id="dcancel">Cancelar</button>
+    <button class="pri" id="dsave">Salvar</button>
+  </div>
+</dialog>
+
+<dialog id="ldlg">
+  <h2>Entrar para editar</h2>
+  <div class="lbl">Usuário</div><input type="text" id="lu" autocomplete="username" autocapitalize="none" aria-label="Usuário">
+  <div class="lbl">Senha</div><input type="password" id="lp" autocomplete="current-password" aria-label="Senha">
+  <p class="err" id="lerr" role="alert"></p>
+  <div class="acts"><button id="lcancel">Cancelar</button><button class="pri" id="lgo">Entrar</button></div>
+</dialog>
+<dialog id="pdlg">
+  <h2>Publicar alterações</h2>
+  <p class="hint" style="margin:0 0 10px">Copie o texto abaixo. No GitHub, abra o arquivo <b>dados.json</b>, toque no lápis, apague tudo, cole e toque em <b>Commit changes</b>. Em poucos minutos todos passam a ver a nova escala.</p>
+  <textarea id="pjson" readonly aria-label="Dados da escala"></textarea>
+  <p class="err" id="pmsg" style="color:var(--accent)"></p>
+  <div class="acts"><button id="pdl">Baixar dados.json</button><button class="pri" id="pcopy">Copiar</button><button id="pclose">Fechar</button></div>
+</dialog>
+
+<script>
+const MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const DOW=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
+const KEY="folgas-v1";
+function seed(){
+  const f={13:["Matheus","Ana"],14:["Gaby"],15:["Matheus"],16:["Ana"],17:["Gaby"],20:["Gaby","Ana"],21:["Matheus"],22:["Gaby"],23:["Ana"],24:["Matheus"],27:["Matheus"],28:["Gaby"],29:["Matheus"],30:["Ana"],31:["Gaby"]};
+  const t={14:"Ana",15:"Gaby",16:"Matheus",17:"Ana",18:"Gaby",19:"Matheus",21:"Ana",22:"Matheus",23:"Gaby",24:"Gaby",26:"Matheus",28:"Matheus",29:"Ana",30:"Gaby"};
+  const days={};
+  const k=d=>"2026-12-"+String(d).padStart(2,"0");
+  Object.keys(f).forEach(d=>{days[k(d)]={f:f[d],c:false,t:""}});
+  Object.keys(t).forEach(d=>{days[k(d)]=days[k(d)]||{f:[],c:false,t:""};days[k(d)].t=t[d]});
+  days[k(25)]={f:[],c:true,t:""};
+  return {people:["Gaby","Matheus","Ana"],task:"Limpeza dos carrinhos",days};
+}
+const PUB="folgas-pub",AK="folgas-auth";
+let AUTH=false,EDIT=false;
+try{AUTH=localStorage.getItem(AK)==="1"}catch(e){}
+const okS=x=>x&&Array.isArray(x.people)&&x.days&&typeof x.days==="object";
+function rd(k){try{const v=JSON.parse(localStorage.getItem(k));return okS(v)?v:null}catch(e){return null}}
+let S=(AUTH?rd(KEY):null)||rd(PUB)||seed();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const now=new Date();
+let Y=2026,M=11;
+if(now.getFullYear()!==2026||now.getMonth()!==11){Y=now.getFullYear();M=now.getMonth()}
+const $=id=>document.getElementById(id);
+const key=(y,m,d)=>y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+const hue=n=>{const i=S.people.indexOf(n);return "hsl("+((i*67+270)%360)+",55%,62%)"};
+let cur=null;
+
+function render(){
+  $("month").textContent=MESES[M]+" "+Y;
+  $("task").value=S.task;
+  $("dows").innerHTML=DOW.map(d=>'<div class="dow">'+d+'</div>').join("");
+  const off=(new Date(Y,M,1).getDay()+6)%7,n=new Date(Y,M+1,0).getDate();
+  let h="";
+  for(let i=0;i<off;i++)h+='<div class="day empty"></div>';
+  for(let d=1;d<=n;d++){
+    const k=key(Y,M,d),v=S.days[k]||{f:[],c:false,t:""},wd=(off+d-1)%7;
+    const today=now.getFullYear()===Y&&now.getMonth()===M&&now.getDate()===d;
+    h+='<button class="day'+(EDIT?"":" ro")+(wd>4?" we":"")+(today?" today":"")+'" data-k="'+k+'" aria-label="Dia '+d+'"><span class="n">'+d+'</span>'
+      +v.f.map(p=>'<span class="nm"><i class="dot" style="background:'+hue(p)+'"></i>'+esc(p)+'</span>').join("")
+      +(v.c?'<span class="closed">FECHADO</span>':"")
+      +(v.t?'<span class="tk">📌 '+esc(v.t)+'</span>':"")+'</button>';
+  }
+  $("cal").innerHTML=h;
+  $("cols").innerHTML=S.people.map(p=>{
+    const ds=Object.keys(S.days).filter(k=>k.startsWith(Y+"-"+String(M+1).padStart(2,"0")+"-")&&S.days[k].t===p).sort();
+    return '<div class="col"><h3><i class="dot" style="background:'+hue(p)+'"></i>'+esc(p)+'</h3>'
+      +(ds.length?'<div class="dates">'+ds.map(k=>'<span>'+k.slice(8)+'/'+k.slice(5,7)+'</span>').join("")+'</div>':'<p class="none">Sem datas</p>')+'</div>';
+  }).join("");
+  $("chips").innerHTML=S.people.map((p,i)=>'<span class="chip"><i class="dot" style="background:'+hue(p)+'"></i>'+esc(p)+'<button data-r="'+i+'" aria-label="Remover '+esc(p)+'">×</button></span>').join("");
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+$("cal").onclick=e=>{
+  const b=e.target.closest("[data-k]");if(!b||!EDIT)return;
+  cur=b.dataset.k;const v=S.days[cur]||{f:[],c:false,t:""};
+  const [y,m,d]=cur.split("-");
+  $("dt").textContent=+d+" de "+MESES[+m-1];
+  $("dp").innerHTML=S.people.map((p,i)=>'<label class="opt"><input type="checkbox" data-p="'+i+'"'+(v.f.includes(p)?" checked":"")+'> '+esc(p)+'</label>').join("");
+  $("dc").checked=v.c;
+  $("dk").innerHTML='<option value="">Ninguém</option>'+S.people.map(p=>'<option'+(v.t===p?" selected":"")+'>'+esc(p)+'</option>').join("");
+  $("dlg").showModal();
+};
+$("dsave").onclick=()=>{
+  const f=[...document.querySelectorAll("#dp input:checked")].map(i=>S.people[+i.dataset.p]);
+  const v={f,c:$("dc").checked,t:$("dk").value};
+  if(!v.f.length&&!v.c&&!v.t)delete S.days[cur];else S.days[cur]=v;
+  save();$("dlg").close();render();
+};
+$("dclear").onclick=()=>{delete S.days[cur];save();$("dlg").close();render()};
+$("dcancel").onclick=()=>$("dlg").close();
+$("prev").onclick=()=>{M--;if(M<0){M=11;Y--}render()};
+$("next").onclick=()=>{M++;if(M>11){M=0;Y++}render()};
+$("task").oninput=e=>{if(!EDIT)return;S.task=e.target.value;save()};
+function addP(){
+  if(!EDIT)return;
+  const v=$("newp").value.trim();
+  if(!v||S.people.includes(v))return;
+  S.people.push(v);$("newp").value="";save();render();
+}
+$("addp").onclick=addP;
+$("newp").onkeydown=e=>{if(e.key==="Enter")addP()};
+$("chips").onclick=e=>{
+  const b=e.target.closest("[data-r]");if(!b||!EDIT)return;
+  const p=S.people[+b.dataset.r];
+  S.people.splice(+b.dataset.r,1);
+  Object.keys(S.days).forEach(k=>{
+    const v=S.days[k];v.f=v.f.filter(x=>x!==p);if(v.t===p)v.t="";
+    if(!v.f.length&&!v.c&&!v.t)delete S.days[k];
+  });
+  save();render();
+};
+let sample=null,pend=null,dismissed=false,busy=false;
+const pad=n=>String(n).padStart(2,"0");
+const SYS="Você é o assistente de escala de folgas de uma equipe pequena. Responda em português do Brasil, de forma curta e clara, em texto simples sem markdown. Os dados estão em JSON: dias[AAAA-MM-DD]={f:[pessoas de folga],c:dia fechado,t:pessoa que faz a tarefa}. Use apenas os dados; se faltar informação, diga.";
+function ctx(){return JSON.stringify({hoje:key(now.getFullYear(),now.getMonth(),now.getDate()),mesExibido:key(Y,M,1).slice(0,7),pessoas:S.people,tarefa:S.task,dias:S.days})}
+function out(t){$("aiout").textContent=t}
+function errMsg(e){return e&&e.code==="not_granted"?"Sem permissão para usar o assistente.":e&&e.code==="rate_limited"?"Muitas perguntas seguidas. Espere um pouco.":"Não consegui responder agora. Tente de novo."}
+async function ask(q){
+  if(!sample||busy||!q)return;busy=true;$("apply").hidden=true;pend=null;out("Analisando…");
+  try{const r=await sample(SYS+"\nDados: "+ctx()+"\nPergunta: "+q,{modelTier:"quick",cache:false,onText:({text})=>out(text)});out(r.text)}
+  catch(e){out(errMsg(e))}
+  busy=false;
+}
+async function suggest(){
+  if(!sample||busy)return;busy=true;
+  const mm=MESES[M]+" de "+Y,p=Y+"-"+pad(M+1)+"-";
+  out("Montando sugestão para "+mm+"…");$("apply").hidden=true;pend=null;
+  try{
+    const r=await sample.json(SYS+"\nDados: "+ctx()+"\nMonte uma sugestão para "+mm+" seguindo o rodízio e o padrão dos meses anteriores nos dados. Distribua folgas e tarefa de forma justa, considerando quem folgou e fez a tarefa menos antes. Não mexa em dias fechados. Use só nomes existentes e só datas que começam com "+p+". Responda SOMENTE JSON: {\"resumo\":\"2 frases\",\"dias\":{\"AAAA-MM-DD\":{\"f\":[\"Nome\"],\"t\":\"Nome ou vazio\"}}}",{modelTier:"default",cache:false});
+    const dias={};
+    Object.keys((r&&r.dias)||{}).forEach(k=>{
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!k.startsWith(p))return;
+      const v=r.dias[k]||{},f=(Array.isArray(v.f)?v.f:[]).filter(n=>S.people.includes(n)),t=S.people.includes(v.t)?v.t:"";
+      if(f.length||t)dias[k]={f,t};
+    });
+    const n=Object.keys(dias).length;
+    if(!n)out("Não consegui montar uma sugestão com os dados atuais.");
+    else{pend=dias;out(String((r&&r.resumo)||"")+"\n\nSugestão com "+n+" dias. Revise e aplique se estiver boa.");$("apply").hidden=false}
+  }catch(e){out(errMsg(e))}
+  busy=false;
+}
+$("apply").onclick=()=>{
+  if(!pend)return;
+  Object.keys(pend).forEach(k=>{const o=S.days[k]||{f:[],c:false,t:""};if(o.c)return;S.days[k]={f:pend[k].f,c:false,t:pend[k].t}});
+  pend=null;$("apply").hidden=true;save();render();out("Sugestão aplicada. Toque nos dias para ajustar o que precisar.");
+};
+$("tools").onclick=e=>{const b=e.target.closest("[data-q]");if(b)ask(b.dataset.q)};
+$("sug").onclick=suggest;
+$("ask").onclick=()=>{const q=$("aq").value.trim();$("aq").value="";ask(q)};
+$("aq").onkeydown=e=>{if(e.key==="Enter")$("ask").click()};
+function remindTarget(){
+  const d=now.getDate(),last=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+  let y=now.getFullYear(),m=now.getMonth();
+  if(d>last-5){m++;if(m>11){m=0;y++}}else if(d>5)return null;
+  const p=y+"-"+pad(m+1)+"-";
+  return Object.keys(S.days).some(k=>k.startsWith(p)&&S.days[k].f.length)?null:{y,m};
+}
+function extra(){
+  document.body.classList.toggle("editing",EDIT);
+  $("task").readOnly=!EDIT;
+  $("hint").textContent=EDIT?"Toque em um dia para marcar folgas, dia fechado ou quem faz a tarefa.":"Somente visualização.";
+  $("tabV").classList.toggle("on",!EDIT);$("tabE").classList.toggle("on",EDIT);
+  $("tools").hidden=!(sample&&EDIT);
+  if(!EDIT)$("apply").hidden=true;
+  const tk=key(now.getFullYear(),now.getMonth(),now.getDate()),v=S.days[tk]||{f:[],c:false,t:""};
+  let t="Hoje, "+pad(now.getDate())+"/"+pad(now.getMonth()+1)+": ";
+  t+=v.c?"fechado. ":(v.f.length?"folga de "+v.f.join(" e ")+". ":"sem folgas marcadas. ");
+  if(v.t)t+=S.task+": "+v.t+".";
+  $("today").textContent=t;
+  const r=remindTarget(),b=$("remind");
+  if(!r||dismissed||!AUTH){b.hidden=true;return}
+  b.hidden=false;
+  b.innerHTML='<div><strong>Virada de mês: monte as folgas de '+MESES[r.m]+'</strong><p>Ainda não há folgas marcadas nesse mês.</p></div><div class="ra"><button class="pri" id="rgo">'+(sample?"Sugerir com o assistente":"Ir para "+MESES[r.m])+'</button><button id="rno">Depois</button></div>';
+  $("rgo").onclick=()=>{Y=r.y;M=r.m;EDIT=true;render();if(sample)suggest()};
+  $("rno").onclick=()=>{dismissed=true;extra()};
+}
+const _r=render;render=function(){_r();extra()};
+render();
+(async()=>{try{sample=await window.claude.use("sample")}catch(e){sample=null}
+  if(sample)$("tools").hidden=false;extra()})();
+function hh(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return 4294967296*(2097151&b)+(a>>>0)}
+const U_H=677498764491833;
+$("tabV").onclick=()=>{EDIT=false;render()};
+$("tabE").onclick=()=>{if(AUTH){EDIT=true;render()}else{$("lerr").textContent="";$("lu").value="";$("lp").value="";$("ldlg").showModal();$("lu").focus()}};
+function login(){
+  const u=$("lu").value.trim().toLowerCase(),p=$("lp").value;
+  if(hh("tck|"+u+"|"+p)===U_H){AUTH=true;EDIT=true;try{localStorage.setItem(AK,"1")}catch(e){}$("ldlg").close();render()}
+  else $("lerr").textContent="Usuário ou senha incorretos.";
+}
+$("lgo").onclick=login;
+$("lcancel").onclick=()=>$("ldlg").close();
+$("lp").onkeydown=e=>{if(e.key==="Enter")login()};
+$("lu").onkeydown=e=>{if(e.key==="Enter")$("lp").focus()};
+$("out").onclick=()=>{AUTH=false;EDIT=false;try{localStorage.removeItem(AK)}catch(e){}S=rd(PUB)||seed();render()};
+$("pub").onclick=()=>{$("pjson").value=JSON.stringify(S,null,1);$("pmsg").textContent="";$("pdlg").showModal()};
+$("pcopy").onclick=async()=>{try{await navigator.clipboard.writeText($("pjson").value);$("pmsg").textContent="Copiado."}catch(e){$("pjson").select();$("pmsg").textContent="Selecione o texto acima e copie."}};
+$("pdl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("pjson").value],{type:"application/json"}));a.download="dados.json";a.click()};
+$("pclose").onclick=()=>$("pdlg").close();
+async function loadPub(){
+  try{
+    const r=await fetch("dados.json?v="+Date.now(),{cache:"no-store"});
+    if(!r.ok)return;
+    const d=await r.json();if(!okS(d))return;
+    try{localStorage.setItem(PUB,JSON.stringify(d))}catch(e){}
+    if(!AUTH||!rd(KEY)){S=d;render()}
+  }catch(e){}
+}
+loadPub();
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+</script>
+</body>
+</html>
